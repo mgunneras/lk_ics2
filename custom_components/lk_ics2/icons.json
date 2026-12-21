@@ -1,5 +1,39 @@
 {
   "entity": {
+    "binary_sensor": {
+      "heating": {
+        "default": "mdi:radiator",
+        "state": {
+          "off": "mdi:radiator-off"
+        }
+      },
+      "pump": {
+        "default": "mdi:pump",
+        "state": {
+          "off": "mdi:pump-off"
+        }
+      },
+      "boiler": {
+        "default": "mdi:water-boiler",
+        "state": {
+          "off": "mdi:water-boiler-off"
+        }
+      }
+    },
+    "sensor": {
+      "regulator_output": {
+        "default": "mdi:valve"
+      },
+      "link_quality": {
+        "default": "mdi:signal"
+      },
+      "fireplace_compensation": {
+        "default": "mdi:fireplace"
+      },
+      "actuator_zone": {
+        "default": "mdi:pipe-valve"
+      }
+    },
     "switch": {
       "backlight": {
         "default": "mdi:lightbulb-on-outline",

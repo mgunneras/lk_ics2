@@ -29,11 +29,13 @@ from .const import (
     ZONE_BASE_OFFSET,
     ZONE_STRIDE,
 )
-from .device import LKICS2Controller
+from .device import SYSTEM_REPORT_NAME, LKICS2Controller
 from .model import LKICS2Component, UpdateReport
+from .system import ACTUATOR_COUNT, SystemStatus
 from .zone import Zone, ZoneReadings, ZoneSettings
 
 __all__ = [
+    "ACTUATOR_COUNT",
     "DEFAULT_BAUDRATE",
     "DEFAULT_BYTESIZE",
     "DEFAULT_PARITY",
@@ -45,6 +47,8 @@ __all__ = [
     "MAX_TEMP",
     "MAX_ZONES",
     "MIN_TEMP",
+    "SYSTEM_REPORT_NAME",
+    "SystemStatus",
     "TEMP_PRECISION",
     "TEMP_SCALE",
     "UpdateReport",

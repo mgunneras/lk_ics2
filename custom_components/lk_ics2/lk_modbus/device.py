@@ -10,12 +10,15 @@ from modbus_connection import ModbusConnectionError, ModbusError
 
 from .const import DEFAULT_ZONE_COUNT
 from .model import LKICS2Component, UpdateReport
+from .system import SystemStatus
 from .zone import Zone
 
 if TYPE_CHECKING:
     from modbus_connection import ModbusUnit
 
 _LOGGER = logging.getLogger(__name__)
+
+SYSTEM_REPORT_NAME = "system.status"
 
 
 class LKICS2Controller:
@@ -32,6 +35,7 @@ class LKICS2Controller:
         self.unit = unit
         indices = zones if zones is not None else range(1, zone_count + 1)
         self.zones: dict[int, Zone] = {idx: Zone(unit, idx) for idx in indices}
+        self.system = SystemStatus(unit)
         self._listeners: list[Callable[[], None]] = []
 
     def get_zone(self, index: int) -> Zone:
@@ -56,6 +60,9 @@ class LKICS2Controller:
     def _notify(self, report: UpdateReport) -> None:
         """Notify updated components and top-level listeners."""
         for name in report.updated:
+            if name == SYSTEM_REPORT_NAME:
+                self.system.notify()
+                continue
             parts = name.split(".")
             if len(parts) == 2 and parts[0].startswith("zone_"):
                 zone_idx = int(parts[0].removeprefix("zone_"))
@@ -107,8 +114,10 @@ class LKICS2Controller:
         return await self._async_poll(components)
 
     async def async_update(self) -> UpdateReport:
-        """Refresh both telemetry and configuration across all zones."""
-        components: list[tuple[str, LKICS2Component]] = []
+        """Refresh system status, telemetry and configuration for all zones."""
+        components: list[tuple[str, LKICS2Component]] = [
+            (SYSTEM_REPORT_NAME, self.system)
+        ]
         for idx, zone in self.zones.items():
             components.append((f"zone_{idx}.readings", zone.readings))
             components.append((f"zone_{idx}.settings", zone.settings))
@@ -122,35 +131,27 @@ class LKICS2Controller:
             "coils": {},
             "discrete_inputs": {},
         }
-
+        unit = self.unit
+        blocks = [
+            ("input_registers", unit.read_input_registers, 0, 1),
+            ("input_registers", unit.read_input_registers, 100, 12),
+            ("discrete_inputs", unit.read_discrete_inputs, 0, 4),
+        ]
         for zone in self.zones.values():
             base = 1000 + (zone.index - 1) * 100
-            try:
-                in_regs = await self.unit.read_input_registers(base + 1, 3)
-                for i, val in enumerate(in_regs):
-                    raw["input_registers"][base + 1 + i] = val
-            except ModbusError:
-                pass
+            blocks += [
+                ("input_registers", unit.read_input_registers, base, 10),
+                ("holding_registers", unit.read_holding_registers, base, 15),
+                ("coils", unit.read_coils, base, 4),
+                ("discrete_inputs", unit.read_discrete_inputs, base, 5),
+            ]
 
+        for space, read, address, count in blocks:
             try:
-                hold_regs = await self.unit.read_holding_registers(base + 1, 11)
-                for i, val in enumerate(hold_regs):
-                    raw["holding_registers"][base + 1 + i] = val
+                values = await read(address, count)
             except ModbusError:
-                pass
-
-            try:
-                coils = await self.unit.read_coils(base + 2, 1)
-                if coils:
-                    raw["coils"][base + 2] = coils[0]
-            except ModbusError:
-                pass
-
-            try:
-                discs = await self.unit.read_discrete_inputs(base + 3, 1)
-                if discs:
-                    raw["discrete_inputs"][base + 3] = discs[0]
-            except ModbusError:
-                pass
+                continue
+            for offset, value in enumerate(values):
+                raw[space][address + offset] = value
 
         return raw

@@ -15,7 +15,12 @@ from .lk_modbus import DEFAULT_ZONE_COUNT, LKICS2Controller
 
 _LOGGER = logging.getLogger(__name__)
 
-_PLATFORMS = [Platform.CLIMATE, Platform.SENSOR, Platform.SWITCH]
+_PLATFORMS = [
+    Platform.BINARY_SENSOR,
+    Platform.CLIMATE,
+    Platform.SENSOR,
+    Platform.SWITCH,
+]
 
 type LKICS2ConfigEntry = ConfigEntry[LKICS2Coordinator]
 

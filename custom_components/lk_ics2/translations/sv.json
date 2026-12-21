@@ -40,12 +40,70 @@
   "device": {
     "zone": {
       "name": "Zon {index}"
+    },
+    "receiver": {
+      "name": "LK ICS.2 mottagarenhet"
     }
   },
   "entity": {
+    "binary_sensor": {
+      "heating": {
+        "name": "Värmer"
+      },
+      "adaptive_control": {
+        "name": "Adaptiv reglering"
+      },
+      "pump": {
+        "name": "Pump"
+      },
+      "boiler": {
+        "name": "Panna"
+      },
+      "bypass_hold": {
+        "name": "Bypass hålls"
+      }
+    },
     "climate": {
       "climate": {
         "name": "Zon {index}"
+      }
+    },
+    "sensor": {
+      "regulator_output": {
+        "name": "Regulatorutsignal"
+      },
+      "regulator_setpoint": {
+        "name": "Regulatorns börvärde"
+      },
+      "floor_temperature": {
+        "name": "Golvtemperatur"
+      },
+      "link_quality": {
+        "name": "Länkkvalitet"
+      },
+      "zone_alarms": {
+        "name": "Larm"
+      },
+      "fireplace_compensation": {
+        "name": "Kaminkompensering"
+      },
+      "operation_mode": {
+        "name": "Driftläge"
+      },
+      "actuator_zone": {
+        "name": "Ställdon {index} zon"
+      },
+      "receiver_alarms": {
+        "name": "Larm"
+      },
+      "actuator_alarms": {
+        "name": "Ställdonslarm"
+      },
+      "mode_override": {
+        "name": "Lägesöverstyrning"
+      },
+      "bypass_active": {
+        "name": "Bypass aktiv"
       }
     },
     "switch": {

@@ -2,15 +2,15 @@
   "domain": "lk_ics2",
   "name": "LK Underfloor heating ICS.2",
   "categories": ["climate.thermostats_heating"],
-  "codeowners": ["@astrandb"],
+  "codeowners": ["@astrandb", "@mgunneras"],
   "config_flow": true,
   "connectivity": ["modbus"],
   "dependencies": ["modbus", "usb"],
-  "documentation": "https://github.com/astrandb/lk_ics2",
+  "documentation": "https://github.com/mgunneras/lk_ics2",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/astrandb/lk_ics2/issues",
+  "issue_tracker": "https://github.com/mgunneras/lk_ics2/issues",
   "loggers": ["lk_modbus", "modbus_connection", "tmodbus"],
   "requirements": [],
-  "version": "2026.12.2"
+  "version": "2026.12.2.1"
 }

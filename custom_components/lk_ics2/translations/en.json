@@ -40,12 +40,70 @@
   "device": {
     "zone": {
       "name": "Zone {index}"
+    },
+    "receiver": {
+      "name": "LK ICS.2 receiver"
     }
   },
   "entity": {
+    "binary_sensor": {
+      "heating": {
+        "name": "Heating"
+      },
+      "adaptive_control": {
+        "name": "Adaptive control"
+      },
+      "pump": {
+        "name": "Pump"
+      },
+      "boiler": {
+        "name": "Boiler"
+      },
+      "bypass_hold": {
+        "name": "Bypass hold"
+      }
+    },
     "climate": {
       "climate": {
         "name": "Zone {index}"
+      }
+    },
+    "sensor": {
+      "regulator_output": {
+        "name": "Regulator output"
+      },
+      "regulator_setpoint": {
+        "name": "Regulator setpoint"
+      },
+      "floor_temperature": {
+        "name": "Floor temperature"
+      },
+      "link_quality": {
+        "name": "Link quality"
+      },
+      "zone_alarms": {
+        "name": "Alarms"
+      },
+      "fireplace_compensation": {
+        "name": "Fireplace compensation"
+      },
+      "operation_mode": {
+        "name": "Operation mode"
+      },
+      "actuator_zone": {
+        "name": "Actuator {index} zone"
+      },
+      "receiver_alarms": {
+        "name": "Alarms"
+      },
+      "actuator_alarms": {
+        "name": "Actuator alarms"
+      },
+      "mode_override": {
+        "name": "Mode override"
+      },
+      "bypass_active": {
+        "name": "Bypass active"
       }
     },
     "switch": {
